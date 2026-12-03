@@ -88,6 +88,12 @@ class PrometheusExporterMiddlewareTest < Minitest::Test
     assert_invalid_headers_response
   end
 
+  def test_amzn_trace_id_without_root_prefix_and_dashes
+    configure_middleware
+    header "X-Amzn-Trace-Id", "sometraceid.0123456789abcdef.value"
+    assert_invalid_headers_response
+  end
+
   def test_redis_5_call_patching
     RedisValidationMiddleware.reset!
     configure_middleware
