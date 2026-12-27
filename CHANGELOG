@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Reduce allocations when rendering histograms - Luiz Eduardo Kowalski.
 
+### Fixed
+
+- `resque_workers` metric missing from the Resque instrumentation - Vikash Agarwal.
+
 ### Removed
 
 - Support for Rails 7.2 and earlier and Ruby 3.2 and earlier, which have reached end of life.

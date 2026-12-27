@@ -26,7 +26,7 @@ module PrometheusExporter::Instrumentation
       metric[:failed_jobs] = info[:failed]
       metric[:pending_jobs] = info[:pending]
       metric[:queues] = info[:queues]
-      metric[:worker] = info[:workers]
+      metric[:workers] = info[:workers]
       metric[:working] = info[:working]
     end
   end
