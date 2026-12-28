@@ -51,7 +51,7 @@ module PrometheusExporter::Server
         @hutch_failed_jobs_total =
           PrometheusExporter::Metric::Counter.new(
             "hutch_failed_jobs_total",
-            "Total number failed hutch jobs executed.",
+            "Total number of failed hutch jobs executed.",
           )
       end
     end
