@@ -105,7 +105,7 @@ module PrometheusExporter::Server
         @delayed_failed_jobs_total =
           PrometheusExporter::Metric::Counter.new(
             "delayed_failed_jobs_total",
-            "Total number failed delayed jobs executed.",
+            "Total number of failed delayed jobs executed.",
           )
 
         @delayed_jobs_max_attempts_reached_total =

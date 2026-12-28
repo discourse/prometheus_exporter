@@ -542,7 +542,7 @@ end
 | Counter | `delayed_jobs_total`                      | Total number of delayed jobs executed                              | `job_name` |
 | Gauge   | `delayed_jobs_enqueued`                   | Number of enqueued delayed jobs                                    | -          |
 | Gauge   | `delayed_jobs_pending`                    | Number of pending delayed jobs                                     | -          |
-| Counter | `delayed_failed_jobs_total`               | Total number failed delayed jobs executed                          | `job_name` |
+| Counter | `delayed_failed_jobs_total`               | Total number of failed delayed jobs executed                       | `job_name` |
 | Counter | `delayed_jobs_max_attempts_reached_total` | Total number of delayed jobs that reached max attempts             | -          |
 | Summary | `delayed_job_duration_seconds_summary`    | Summary of the time it takes jobs to execute                       | `status`   |
 | Summary | `delayed_job_attempts_summary`            | Summary of the amount of attempts it takes delayed jobs to succeed | -          |
@@ -567,7 +567,7 @@ end
 | ---     | ---                          | ---                                     |
 | Counter | `hutch_job_duration_seconds` | Total time spent in hutch jobs          |
 | Counter | `hutch_jobs_total`           | Total number of hutch jobs executed     |
-| Counter | `hutch_failed_jobs_total`    | Total number failed hutch jobs executed |
+| Counter | `hutch_failed_jobs_total`    | Total number of failed hutch jobs executed |
 
 All metrics have a `job_name` label.
 
@@ -932,7 +932,7 @@ This will create a file named `my-htpasswd-file` which is suitable for use the `
 You can specify a default label for instrumentation metrics sent by a specific client. For example:
 
 ```ruby
-# Specify on intializing PrometheusExporter::Client
+# Specify on initializing PrometheusExporter::Client
 PrometheusExporter::Client.new(custom_labels: { hostname: 'app-server-01', app_name: 'app-01' })
 
 # Specify on an instance of PrometheusExporter::Client
@@ -979,7 +979,7 @@ The built-in collectors run in the exporter process, so to change their buckets 
 $ prometheus_exporter --histogram --histogram-buckets 0.005,0.01,0.025,0.05,0.1,0.25,0.5,1,2.5,5,10,30,60
 ```
 
-Specfied buckets on the instance  takes precedence over default:
+Specified buckets on the instance take precedence over default:
 
 ```
 Histogram.default_buckets = [0.005, 0.01, 0,5].freeze
@@ -996,7 +996,7 @@ The `/bench` directory has simple benchmark, which is able to send through 10k m
 
 ## JSON generation and parsing
 
-The `PrometheusExporter::Client` class has the method `#send-json`. This method, by default, will call `JSON.dump` on the Object it recieves. You may opt in for `oj` mode where it can use the faster `Oj.dump(obj, mode: :compat)` for JSON serialization. But be warned that if you have custom objects that implement own `to_json` methods this may not work as expected. You can opt for oj serialization with `json_serializer: :oj`.
+The `PrometheusExporter::Client` class has the method `#send-json`. This method, by default, will call `JSON.dump` on the Object it receives. You may opt in for `oj` mode where it can use the faster `Oj.dump(obj, mode: :compat)` for JSON serialization. But be warned that if you have custom objects that implement own `to_json` methods this may not work as expected. You can opt for oj serialization with `json_serializer: :oj`.
 
 When `PrometheusExporter::Server::Collector` parses your JSON, by default it will use the faster Oj deserializer if available. This happens cause it only expects a simple Hash out of the box. You can opt in for the default JSON deserializer with `json_serializer: :json`.
 
